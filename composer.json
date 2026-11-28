@@ -1,0 +1,59 @@
+{
+    "name": "fai-academic-services",
+    "description": "Sistem Layanan Akademik Fakultas Agama Islam UNWAHA Indonesia",
+    "keywords": ["laravel", "academic-services", "fai-unwahas", "skripsi", "skl", "izin-penelitian"],
+    "license": "proprietary",
+    "authors": [{
+        "name": "Veron",
+        "email": "your-email@unwahas.ac.id"
+    }],
+    "require": {
+        "laravel/framework": "^12.0",
+        "laravel/breeze": "^2.4",
+        "spatie/laravel-permission": "^6.0",
+        "intervention/image": "^3.0",
+        "dompdf/dompdf": "^3.0",
+        "laravel/ui": "^4.0"
+    },
+    "require-dev": {
+        "pestphp/pest": "^3.0",
+        "laravel/pint": "^1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Database\\Factories\\": "database/factories/",
+            "Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "post-root-package-install": [
+            "@php -r \"copy('.env.example', '.env');\""
+        ],
+        "post-create-project-cmd": [
+            "@php artisan key:generate",
+            "@php artisan migrate",
+            "@php artisan db:seed --class=PermissionSeeder"
+        ],
+        "post-install-cmd": [
+            "@php artisan optimize:clear",
+            "@php artisan storage:link"
+        ],
+        "post-update-cmd": [
+            "@php artisan optimize:clear",
+            "@php artisan storage:link"
+        ]
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
